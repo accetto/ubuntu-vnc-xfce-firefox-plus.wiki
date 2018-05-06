@@ -1,0 +1,1 @@
+# Headless Ubuntu/Xfce containers with VNC/noVNC and configurable Firefox
