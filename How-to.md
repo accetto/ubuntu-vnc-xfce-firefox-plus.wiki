@@ -189,7 +189,7 @@ The non-root **VNC user** cannot delete the file **accetto-all.js**, but can alw
 
 ## Using pre-configured Firefox profiles
 
-Containers created from the images with Firefox ([accetto/ubuntu-vnc-xfce-firefox][accetto-docker-ubuntu-vnc-xfce-firefox] or [accetto/ubuntu-vnc-xfce-firefox-plus][accetto-docker-ubuntu-vnc-xfce-firefox-plus]) can make use of the mounting point **/headless/.mozilla** and mount volumes on it. 
+Containers created from the images with Firefox ([accetto/ubuntu-vnc-xfce-firefox-default][accetto-docker-ubuntu-vnc-xfce-firefox-default] or [accetto/ubuntu-vnc-xfce-firefox-plus][accetto-docker-ubuntu-vnc-xfce-firefox-plus]) can make use of the mounting point **/headless/.mozilla** and mount volumes on it. 
 
 Both **named volumes** and **bind mounts** can be used. [Docker documentation][docker-doc-managing-data] explains the difference.
 
@@ -280,7 +280,7 @@ The new image **accetto/ubuntu-vnc-xfce-firefox-plus-profile** will now include 
 [this-dockerfile-plus-preferences]: https://github.com/accetto/ubuntu-vnc-xfce-firefox-plus/blob/master/Dockerfile-plus-preferences
 [this-dockerfile-plus-profile]: https://github.com/accetto/ubuntu-vnc-xfce-firefox-plus/blob/master/Dockerfile-plus-profile
 
-[accetto-docker-ubuntu-vnc-xfce-firefox]: https://hub.docker.com/r/accetto/ubuntu-vnc-xfce-firefox/
+[accetto-docker-ubuntu-vnc-xfce-firefox-default]: https://hub.docker.com/r/accetto/ubuntu-vnc-xfce-firefox-default/
 [accetto-docker-ubuntu-vnc-xfce-firefox-plus]: https://hub.docker.com/r/accetto/ubuntu-vnc-xfce-firefox-plus/
 
 [docker-ubuntu]: https://hub.docker.com/_/ubuntu/
