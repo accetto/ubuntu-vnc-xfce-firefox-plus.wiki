@@ -17,7 +17,7 @@ BlacklistTimetout = 0
 BlacklistThreshold = 20
 ```
 
-Build arguments and environment variables **BLACKLIST_TIMEOUT** and **BLACKLIST_THRESHOLD** allow further customization in environments, where tighter blacklisting policy is required. Their original default values have been:
+Build arguments **ARG_BLACKLIST_TIMEOUT**/**ARG_BLACKLIST_THRESHOLD** and environment variables **BLACKLIST_TIMEOUT**/**BLACKLIST_THRESHOLD** allow further customization in environments, where tighter blacklisting policy is required. Their original default values have been:
 
 ```ini
 BlacklistTimetout = 10
