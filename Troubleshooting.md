@@ -13,14 +13,14 @@ This problem has been reported for containers running on [QNAP](https://www.qnap
 The problem has been caused by the VNC built-in blacklist policy, which was too tight. It has been mitigated by softening the policy:
 
 ```ini
-BlacklistTimetout = 0
+BlacklistTimeout = 0
 BlacklistThreshold = 20
 ```
 
 Build arguments **ARG_BLACKLIST_TIMEOUT**/**ARG_BLACKLIST_THRESHOLD** and environment variables **BLACKLIST_TIMEOUT**/**BLACKLIST_THRESHOLD** allow further customization in environments, where tighter blacklisting policy is required. Their original default values have been:
 
 ```ini
-BlacklistTimetout = 10
+BlacklistTimeout = 10
 BlacklistThreshold = 5
 ```
 

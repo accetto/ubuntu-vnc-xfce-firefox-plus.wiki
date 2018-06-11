@@ -21,17 +21,17 @@ Containers created from the images expose the following **TCP** ports:
 
 The images do not create or use any external volumes by default. However, the following folders make good mounting points:
 
-- /headless/Documents/
-- /headless/Downloads/
-- /headless/Music/
-- /headless/Pictures/
-- /headless/Public/
-- /headless/Templates/
-- /headless/Videos/
+- /home/headless/Documents/
+- /home/headless/Downloads/
+- /home/headless/Music/
+- /home/headless/Pictures/
+- /home/headless/Public/
+- /home/headless/Templates/
+- /home/headless/Videos/
 
 The following mounting point is specific to Firefox:
 
-- /headless/.mozilla
+- /home/headless/.mozilla
 
 Both *named volumes* and *bind mounts* can be used. More about volumes can be found in [Docker documentation][docker-doc-managing-data].
 
@@ -68,7 +68,7 @@ firefox -v
 The output will look similar to this:
 
 ```text
-Mozilla Firefox 59.0.2
+Mozilla Firefox 60.0.1
 ```
 
 [TOC](#user-content-table-of-content)

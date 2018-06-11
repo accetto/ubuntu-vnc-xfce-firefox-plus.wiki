@@ -1,5 +1,11 @@
 # Headless Ubuntu/Xfce containers with VNC/noVNC and configurable Firefox
 
+## accetto/ubuntu-vnc-xfce-firefox-plus
+
+[Docker Hub][this-docker] - [Git Hub][this-github] - [Changelog][this-changelog]
+
+***
+
 This repository contains resources for building Docker images based on [Ubuntu][docker-ubuntu], with [Xfce][xfce] desktops, headless **VNC**/[noVNC][novnc] environments and the current [Firefox][firefox] web browser with pre-configuration support.
 
 The images can be also successfully built and used on NAS devices. They
@@ -18,8 +24,9 @@ If you do not find a solution, you can file a new issue. The better you describe
 <!-- References -->
 <!-- spell-checker:disable -->
 
+[this-docker]: https://hub.docker.com/r/accetto/ubuntu-vnc-xfce-firefox-plus/
 [this-github]: https://github.com/accetto/ubuntu-vnc-xfce-firefox-plus
-[this-changelog]: https://github.com/accetto/ubuntu-vnc-xfce-firefox-plus/blob/master/changelog.md
+[this-changelog]: https://github.com/accetto/ubuntu-vnc-xfce-firefox-plus/blob/master/CHANGELOG.md
 [this-readme]: https://github.com/accetto/ubuntu-vnc-xfce-firefox-plus/blob/master/README.md
 [this-issues]: https://github.com/accetto/ubuntu-vnc-xfce-firefox-plus/issues
 
@@ -31,9 +38,9 @@ If you do not find a solution, you can file a new issue. The better you describe
 
 [docker-ubuntu]: https://hub.docker.com/_/ubuntu/
 
-[xfce]: http://www.xfce.org
-[novnc]: https://github.com/kanaka/noVNC
-[firefox]: https://www.mozilla.org
-
 [qnap]: https://www.qnap.com/en/
 [container-station]: https://www.qnap.com/solution/container_station/en/
+
+[firefox]: https://www.mozilla.org
+[novnc]: https://github.com/kanaka/noVNC
+[xfce]: http://www.xfce.org

@@ -24,13 +24,13 @@ The following container will listen on the host's **TCP** ports **25901** (VNC) 
 
     docker run -d -p 25901:5901 -p 26901:6901 accetto/ubuntu-vnc-xfce-firefox-plus
 
-The following container wil create or re-use the local named volume **my\_Downloads** mounted as `/headless/Downloads`. The container will be accessible through the same **TCP** ports as the one above:
+The following container wil create or re-use the local named volume **my\_Downloads** mounted as `/home/headless/Downloads`. The container will be accessible through the same **TCP** ports as the one above:
 
-    docker run -d -p 25901:5901 -p 26901:6901 -v my_Downloads:/headless/Downloads accetto/ubuntu-vnc-xfce-firefox-plus
+    docker run -d -p 25901:5901 -p 26901:6901 -v my_Downloads:/home/headless/Downloads accetto/ubuntu-vnc-xfce-firefox-plus
 
 or using the newer syntax with **--mount** flag:
 
-    docker run -d -p 25901:5901 -p 26901:6901 --mount source=my_Downloads,target=/headless/Downloads accetto/ubuntu-vnc-xfce-firefox-plus
+    docker run -d -p 25901:5901 -p 26901:6901 --mount source=my_Downloads,target=/home/headless/Downloads accetto/ubuntu-vnc-xfce-firefox-plus
 
 [TOC](#user-content-table-of-content)
 
@@ -109,14 +109,14 @@ Again, depending on the use case, running a container under the privileged **roo
 The VNC parameters **BlacklistTimeout** and **BlacklistThreshold** are configurable through the build arguments **ARG_BLACKLIST_TIMEOUT**/**ARG_BLACKLIST_THRESHOLD** and environment variables **BLACKLIST_TIMEOUT**/**BLACKLIST_THRESHOLD**. Their original default values have been:
 
 ```ini
-BlacklistTimetout = 10
+BlacklistTimeout = 10
 BlacklistThreshold = 5
 ```
 
  However, since the version **1.1.3** they are set to the following values:
 
 ```ini
-BlacklistTimetout = 0
+BlacklistTimeout = 0
 BlacklistThreshold = 20
 ```
 
@@ -134,9 +134,9 @@ Containers created from the image [accetto/ubuntu-vnc-xfce-firefox-plus][accetto
 
 ### user.js
 
-The first file is named **user.js** and it is stored in the folder **/headless/.mozilla/firefox/profile0.default/**. This folder is pre-created for the default Firefox profile, but it contains only the **user.js** file at first (therefore a proto-profile). The actual profile content will be created by the Firefox itself on its first start.
+The first file is named **user.js** and it is stored in the folder **/home/headless/.mozilla/firefox/profile0.default/**. This folder is pre-created for the default Firefox profile, but it contains only the **user.js** file at first (therefore a proto-profile). The actual profile content will be created by the Firefox itself on its first start.
 
-You can rename the proto-profile folder if you don't like the default name. However, then you have to adjust the **/headless/.mozilla/firefox/profiles.ini** file accordingly:
+You can rename the proto-profile folder if you don't like the default name. However, then you have to adjust the **/home/headless/.mozilla/firefox/profiles.ini** file accordingly:
 
 <!-- markdownlint-disable MD009 -->
 > [Profile0]  
@@ -149,7 +149,7 @@ Preferences put into the **user.js** will be forced for each new Firefox session
 
 If the profile containing the **user.js** file is deleted and a new profile is created, then there will be no **user.js** file recreated automatically. 
 
-If you change your mind or you just made a mistake, you can use the proto-profile backup copy **/headless/firefox.backup**. Just get the **user.js** file from there.
+If you change your mind or you just made a mistake, you can use the proto-profile backup copy **/home/headless/firefox.backup**. Just get the **user.js** file from there.
 
 The default **user.js** content looks like this:
 
@@ -161,7 +161,7 @@ user_pref("browser.tabs.remote.autostart.2", false);
 
 // Add the preferences you want to force here.
 // The preferences will be forced for each session, but only in the profile containing this file.
-// There is also a backup copy of this file (/headless/.mozilla/firefox/user.js.txt).
+// There is also a backup copy of this file in '/home/headless/firefox.backup'.
 // The VNC user ('headless:headless' by default) gets permissions to modify or delete this file.
 ```
 
@@ -189,7 +189,7 @@ The non-root **VNC user** cannot delete the file **accetto-all.js**, but can alw
 
 ## Using pre-configured Firefox profiles
 
-Containers created from the images with Firefox ([accetto/ubuntu-vnc-xfce-firefox-default][accetto-docker-ubuntu-vnc-xfce-firefox-default] or [accetto/ubuntu-vnc-xfce-firefox-plus][accetto-docker-ubuntu-vnc-xfce-firefox-plus]) can make use of the mounting point **/headless/.mozilla** and mount volumes on it. 
+Containers created from the images with Firefox ([accetto/ubuntu-vnc-xfce-firefox-default][accetto-docker-ubuntu-vnc-xfce-firefox-default] or [accetto/ubuntu-vnc-xfce-firefox-plus][accetto-docker-ubuntu-vnc-xfce-firefox-plus]) can make use of the mounting point **/home/headless/.mozilla** and mount volumes on it. 
 
 Both **named volumes** and **bind mounts** can be used. [Docker documentation][docker-doc-managing-data] explains the difference.
 
@@ -199,7 +199,7 @@ Using **named volumes** is simpler, because they are managed by Docker itself.
 
 The following container uses the named volume **my_Firefox** for the Firefox profile:
 
-    docker run -d -p 25901:5901 -p 26901:6901 --mount source=my_Firefox,target=/headless/.mozilla accetto/ubuntu-vnc-xfce-firefox-plus
+    docker run -d -p 25901:5901 -p 26901:6901 --mount source=my_Firefox,target=/home/headless/.mozilla accetto/ubuntu-vnc-xfce-firefox-plus
 
 This way is the best, if the profile will be created as new and then configured using the Firefox browser itself. However, pre-loading profiles on named volumes could be complicated, because they are not intended to be modified from outside.
 
@@ -207,7 +207,7 @@ If you want to use an already existing Firefox profile, then it's easier to use 
 
 The following container uses the host's folder **/share/homes/joe/fxprofile** for the Firefox profile:
 
-    docker run -d -P -v /share/homes/joe/fxprofile:/headless/.mozilla accetto/ubuntu-vnc-xfce-firefox-plus
+    docker run -d -P -v /share/homes/joe/fxprofile:/home/headless/.mozilla accetto/ubuntu-vnc-xfce-firefox-plus
 
 The host's profile folder can already be pre-loaded with some pre-configured Firefox profile data, or the default profile created during the first Firefox run can be overwritten afterwards.
 
@@ -227,8 +227,8 @@ You have to put your preferences into the file **user.js** or **accetto-all.js**
 
 The both files are expected in the folder **./src/firefox/install** because the Dockerfile contains the following two lines:
 
-    COPY ./src/firefox/install/user.js /headless/.mozilla/firefox/profile0.default
-    COPY ./src/firefox/install/user.js /headless/.mozilla/firefox/user.js.txt
+    COPY ./src/firefox/install/user.js /home/headless/.mozilla/firefox/profile0.default
+    COPY ./src/firefox/install/user.js /home/headless/.mozilla/firefox/user.js.txt
 
 Then you can build the image like this (do not overlook the period at the end of line):
 
