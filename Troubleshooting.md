@@ -3,8 +3,8 @@
 
 #### Table of content
 
-- [VNC Viewer connection problem "Too many security failures"](#user-content-vnc-viewer-connection-problem-too-many-security-failures)
-- [Firefox tab crashes "Gah. Your tab just crashed."](#user-content-firefox-tab-crashes-gah-your-tab-just-crashed)
+- [VNC Viewer connection problem "Too many security failures"](#vnc-viewer-connection-problem-too-many-security-failures)
+- [Firefox tab crashes "Gah. Your tab just crashed."](#firefox-tab-crashes-gah-your-tab-just-crashed)
 
 ## VNC Viewer connection problem "Too many security failures"
 
@@ -24,7 +24,7 @@ BlacklistTimeout = 10
 BlacklistThreshold = 5
 ```
 
-[TOC](#user-content-table-of-content)
+[TOC](#table-of-content)
 
 ## Firefox tab crashes "Gah. Your tab just crashed."
 
@@ -41,7 +41,7 @@ Open the Firefox Configuration Editor by navigating to **about:config** and set 
 
 ![Firefox_preferences_browser_tabs](images/Firefox_preferences_browser_tabs.png)
 
-[TOC](#user-content-table-of-content)
+[TOC](#table-of-content)
 
 <!-- References -->
 <!-- spell-checker:disable -->

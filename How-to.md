@@ -1,22 +1,28 @@
 <!-- markdownlint-disable MD002 -->
+<!-- markdownlint-disable MD026 -->
 <!-- markdownlint-disable MD041 -->
 
 <!-- spell-checker:ignore fxprofile -->
 
 #### Table of content
 
-- [How to create containers?](#user-content-creating-containers)
-- [How to use headless containers?](#user-content-using-containers)
-- [How to override VNC password?](#user-content-overriding-vnc-password)
-- [How to override VNC resolution?](#user-content-overriding-vnc-resolution)
-- [How to override VNC user?](#user-content-overriding-vnc-user)
-- [How to override VNC blacklist parameters?](#user-content-overriding-vnc-blacklist-parameters)
-- [How to use pre-configured Firefox preferences?](#user-content-using-pre-configured-firefox-preferences)
-- [How to use pre-configured Firefox profiles?](#user-content-using-pre-configured-firefox-profiles)
-- [How to build images with pre-configured Firefox preferences?](#user-content-building-images-with-pre-configured-firefox-preferences)
-- [How to build images with pre-configured Firefox profiles?](#user-content-building-images-with-pre-configured-firefox-profiles)
+- [How to create containers?](#how-to-create-containers)
+- [How to use headless containers?](#how-to-use-headless-containers)
+  - [Over VNC](#over-vnc)
+  - [Over noVNC](#over-novnc)
+- [How to override VNC password?](#how-to-override-vnc-password)
+- [How to override VNC resolution?](#how-to-override-vnc-resolution)
+- [How to override VNC user?](#how-to-override-vnc-user)
+- [How to override VNC blacklist parameters?](#how-to-override-vnc-blacklist-parameters)
+- [How to use pre-configured Firefox preferences?](#how-to-use-pre-configured-firefox-preferences)
+  - [user.js](#userjs)
+  - [accetto-all.js](#accetto-alljs)
+- [How to use pre-configured Firefox profiles?](#how-to-use-pre-configured-firefox-profiles)
+- [How to build images with pre-configured Firefox preferences?](#how-to-build-images-with-pre-configured-firefox-preferences)
+- [How to build images with pre-configured Firefox profiles?](#how-to-build-images-with-pre-configured-firefox-profiles)
+- [How to run containers in foreground?](#how-to-run-containers-in-foreground)
 
-## Creating containers
+## How to create containers?
 
 Created containers will run under the privileged **root** user by default.
 
@@ -32,9 +38,9 @@ or using the newer syntax with **--mount** flag:
 
     docker run -d -p 25901:5901 -p 26901:6901 --mount source=my_Downloads,target=/home/headless/Downloads accetto/ubuntu-vnc-xfce-firefox-plus
 
-[TOC](#user-content-table-of-content)
+[TOC](#table-of-content)
 
-## Using headless containers
+## How to use headless containers?
 
 There are two ways, how to use the created headless containers. Note that the default **VNC user** password is **headless**.
 
@@ -66,9 +72,9 @@ It's also possible to provide the password through the links:
 - `http://mynas:26901/vnc_lite.html?password=headless`
 - `http://mynas:26901/vnc.html?password=headless`
 
-[TOC](#user-content-table-of-content)
+[TOC](#table-of-content)
 
-## Overriding VNC password
+## How to override VNC password?
 
 The default VNC password is **headless**. To change it for a new container, simply provide its value through the environment variable **VNC_PW**:
 
@@ -76,17 +82,17 @@ The default VNC password is **headless**. To change it for a new container, simp
 
 It's also possible to change the default VNC password for a new image using the build argument **VNC_PW**.
 
-[TOC](#user-content-table-of-content)
+[TOC](#table-of-content)
 
-## Overriding VNC resolution
+## How to override VNC resolution?
 
 The default VNC resolution is set to **1024x768** pixels. To change it for a new container, simply provide the new value through the environment variable **VNC\_RESOLUTION**:
 
 > docker run -d -P **-e VNC_RESOLUTION=1360x768** accetto/ubuntu-vnc-xfce-firefox-plus
 
-[TOC](#user-content-table-of-content)
+[TOC](#table-of-content)
 
-## Overriding VNC user
+## How to override VNC user?
 
 To run a new container under a non-root user **2017:2000**, use the **user** parameter of the docker **run** command:
 
@@ -102,9 +108,9 @@ The **root** user on the other hand can be specified numerically or by its name 
 
 Again, depending on the use case, running a container under the privileged **root** user could be seen as an advantage or a disadvantage. In any case, potential security risks should be carefully assessed.
 
-[TOC](#user-content-table-of-content)
+[TOC](#table-of-content)
 
-## Overriding VNC blacklist parameters
+## How to override VNC blacklist parameters?
 
 The VNC parameters **BlacklistTimeout** and **BlacklistThreshold** are configurable through the build arguments **ARG_BLACKLIST_TIMEOUT**/**ARG_BLACKLIST_THRESHOLD** and environment variables **BLACKLIST_TIMEOUT**/**BLACKLIST_THRESHOLD**. Their original default values have been:
 
@@ -126,9 +132,9 @@ The original default values can be restored using the following command:
 
 > docker run -d -P **-e BLACKLIST_TIMEOUT=10 -e BLACKLIST_THRESHOLD=5** accetto/ubuntu-vnc-xfce-firefox-plus
 
-[TOC](#user-content-table-of-content)
+[TOC](#table-of-content)
 
-## Using pre-configured Firefox preferences
+## How to use pre-configured Firefox preferences?
 
 Containers created from the image [accetto/ubuntu-vnc-xfce-firefox-plus][accetto-docker-ubuntu-vnc-xfce-firefox-plus] come with two configuration files you can put your preferred Firefox preferences into. These two files have slightly different functions and they are stored in different folders, but they are both editable by the non-root **VNC user** (**headless:headless** by default).
 
@@ -185,9 +191,9 @@ The file **accetto-all.js** is effectively empty because its content looks like 
 
 The non-root **VNC user** cannot delete the file **accetto-all.js**, but can always delete or edit its content.
 
-[TOC](#user-content-table-of-content)
+[TOC](#table-of-content)
 
-## Using pre-configured Firefox profiles
+## How to use pre-configured Firefox profiles?
 
 Containers created from the images with Firefox ([accetto/ubuntu-vnc-xfce-firefox-default][accetto-docker-ubuntu-vnc-xfce-firefox-default] or [accetto/ubuntu-vnc-xfce-firefox-plus][accetto-docker-ubuntu-vnc-xfce-firefox-plus]) can make use of the mounting point **/home/headless/.mozilla** and mount volumes on it. 
 
@@ -215,9 +221,9 @@ Make sure that the container has the correct access permissions to the volume fo
 
 Be aware that the folder **/share/homes/joe/fxprofile** will be created if it hasn't existed yet. In that case it will belong to the **local host user account creating the container**. The access permissions to the volume folder must be adjusted afterwards, making sure that the user **headless:headless** from **inside the container** gets writing permissions to the folder. Otherwise Firefox fails to start ("Profile Missing" message). Note also that the volume folder will not be removed automatically after destroying the container.
 
-[TOC](#user-content-table-of-content)
+[TOC](#table-of-content)
 
-## Building images with pre-configured Firefox preferences
+## How to build images with pre-configured Firefox preferences?
 
 Copying Firefox user preferences into the file **user.js** after creating a new container is really easy. However, you may prefer to embed your favorite preferences into an image itself. Then you can create your very own browser containers even faster.
 
@@ -236,9 +242,9 @@ Then you can build the image like this (do not overlook the period at the end of
 
 The new image **accetto/ubuntu-vnc-xfce-firefox-plus-preferences** will now include your very own Firefox preferences.
 
-[TOC](#user-content-table-of-content)
+[TOC](#table-of-content)
 
-## Building images with pre-configured Firefox profiles
+## How to build images with pre-configured Firefox profiles?
 
 Using the provided ready-to-use [Dockerfile-plus-profile][this-dockerfile-plus-profile] it's really easy to create Docker images containing pre-configured Firefox profiles.
 
@@ -270,7 +276,55 @@ Then you can build the new image like this (do not overlook the period at the en
 
 The new image **accetto/ubuntu-vnc-xfce-firefox-plus-profile** will now include your very own Firefox profile.
 
-[TOC](#user-content-table-of-content)
+[TOC](#table-of-content)
+
+## How to run containers in foreground?
+
+The image supports the following container start-up options: `--wait` (default), `--skip`, `--debug` (also `--tail-log`) and `--help`. Their description is provided by the image itself.
+
+The following container will print out the help and then it'll remove itself:
+
+```docker
+docker run --rm accetto/ubuntu-vnc-xfce --help
+```
+
+Excerpt from the output, which describes the other options:
+
+```docker
+OPTIONS:
+-w, --wait      (default) Keeps the UI and the vnc server up until SIGINT or SIGTERM are received.
+                An optional command can be executed after the vnc starts up.
+                example: docker run -d -P accetto/ubuntu-vnc-xfce
+                example: docker run -it -P accetto/ubuntu-vnc-xfce /bin/bash
+
+-s, --skip      Skips the vnc startup and just executes the provided command.
+                example: docker run -it -P accetto/ubuntu-vnc-xfce --skip /bin/bash
+
+-d, --debug     Executes the vnc startup and tails the vnc/noVNC logs.
+                Any parameters after '--debug' are ignored. CTRL-C stops the container.
+                example: docker run -it -P accetto/ubuntu-vnc-xfce --debug
+
+-t, --tail-log  same as '--debug'
+
+-h, --help      Prints out this help.
+                example: docker run --rm accetto/ubuntu-vnc-xfce
+```
+
+It should be noticed, that the `--debug` start-up option does not show the command prompt even if the `-it` run arguments are provided. This is because the container is watching the incoming vnc/noVNC connections and prints out their logs in real time. However, it is easy to attach to the running container like in the following example.
+
+In the first terminal window on the host computer, create a new container named **foo**:
+
+```docker
+docker run --name foo accetto/ubuntu-vnc-xfce --debug
+```
+
+In the second terminal window on the host computer, execute the shell inside the **foo** container:
+
+```docker
+docker exec -it foo /bin/bash
+```
+
+[TOC](#table-of-content)
 
 <!-- References -->
 <!-- spell-checker:disable -->
