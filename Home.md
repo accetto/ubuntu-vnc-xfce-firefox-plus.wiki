@@ -1,4 +1,4 @@
-# Headless Ubuntu/Xfce containers with VNC/noVNC and configurable Firefox
+# Headless Ubuntu/Xfce container with VNC/noVNC and configurable Firefox
 
 ## accetto/ubuntu-vnc-xfce-firefox-plus
 
@@ -6,17 +6,15 @@
 
 ***
 
-This repository contains resources for building Docker images based on [Ubuntu][docker-ubuntu], with [Xfce][xfce] desktops, headless **VNC**/[noVNC][novnc] environments and the current [Firefox][firefox] web browser with pre-configuration support.
+This repository contains resources for building a Docker image based on [Ubuntu][docker-ubuntu] with [Xfce][xfce] desktop environment, **VNC**/[noVNC][novnc] servers for headless use and the current [Firefox][firefox] web browser with pre-configuration support.
 
-These images can be successfully built and used on Linux, NAS devices and Windows.
-
-They have been tested with [Docker CE][docker-ce] on [Ubuntu flavours][ubuntu-flavours], with [Container Station][container-station] on a NAS from [QNAP][qnap] and with [Docker for Windows][docker-for-windows] on Windows 10.
+The image can be successfully built and used on Linux, Windows, Mac and NAS devices. It has been tested with [Docker Desktop][docker-desktop] on [Ubuntu flavours][ubuntu-flavours], [Windows 10][docker-for-windows] and [Container Station][container-station] from [QNAP][qnap].
 
 The pre-built and regularly maintained images are contained in the [Docker repository][accetto-docker].
 
 For the basic description check the project's [README][this-readme] and [CHANGELOG][this-changelog] files.
 
-If you have a problem or a question, please check the repository [Issues][this-issues] and the [Troubleshooting](troubleshooting), [FAQ](frequently-asked-questions) and [HOWTO](how-to) pages first. Please do not overlook the closed issues.
+If you have found a problem or you just have a question, please check the [Issues][this-issues] and the [Troubleshooting](troubleshooting), [FAQ](frequently-asked-questions) and [HOWTO](how-to) sections first. Please do not overlook the closed issues.
 
 If you do not find a solution, you can file a new issue. The better you describe the problem, the bigger the chance it'll be solved soon.
 
@@ -39,8 +37,8 @@ If you do not find a solution, you can file a new issue. The better you describe
 
 [docker-ubuntu]: https://hub.docker.com/_/ubuntu/
 
-[docker-for-windows]: https://docs.docker.com/docker-for-windows/
-[docker-ce]: https://docs.docker.com/install/
+[docker-for-windows]: https://hub.docker.com/editions/community/docker-ce-desktop-windows
+[docker-desktop]: https://www.docker.com/products/docker-desktop
 
 [ubuntu-flavours]: https://www.ubuntu.com/download/flavours
 
