@@ -16,7 +16,7 @@
 - [How to override VNC blacklist parameters?](#how-to-override-vnc-blacklist-parameters)
 - [How to use pre-configured Firefox preferences?](#how-to-use-pre-configured-firefox-preferences)
   - [user.js](#userjs)
-  - [accetto-all.js](#accetto-alljs)
+  - [all-users.js](#all-usersjs)
 - [How to use pre-configured Firefox profiles?](#how-to-use-pre-configured-firefox-profiles)
 - [How to build images with pre-configured Firefox preferences?](#how-to-build-images-with-pre-configured-firefox-preferences)
 - [How to build images with pre-configured Firefox profiles?](#how-to-build-images-with-pre-configured-firefox-profiles)
@@ -171,11 +171,11 @@ user_pref("browser.tabs.remote.autostart.2", false);
 // The VNC user ('headless:headless' by default) gets permissions to modify or delete this file.
 ```
 
-### accetto-all.js
+### all-users.js
 
-The second file is named **accetto-all.js** and it is stored in the folder **/usr/lib/firefox/browser/defaults/preferences/all-accetto.js**. The preferences put into this file will be also forced for each new Firefox sessions, but in all profiles. If you delete a profile and you create a new one, these preferences will be always applied.
+The second file is named **all-users.js** and it is stored in the folder **/usr/lib/firefox/browser/defaults/preferences/all-users.js**. The preferences put into this file will be also forced for each new Firefox sessions, but in all profiles. If you delete a profile and you create a new one, these preferences will be always applied.
 
-The file **accetto-all.js** is effectively empty because its content looks like this:
+The file **all-users.js** is effectively empty because its content looks like this:
 
 ```javascript
 // Issue: Firefox tab crashes "Gah. Your tab just crashed."
@@ -189,7 +189,7 @@ The file **accetto-all.js** is effectively empty because its content looks like 
 // The VNC user ('headless:headless' by default) gets permissions to modify this file.
 ```
 
-The non-root **VNC user** cannot delete the file **accetto-all.js**, but can always delete or edit its content.
+The non-root **VNC user** cannot delete the file **all-users.js**, but can always delete or edit its content.
 
 [TOC](#table-of-content)
 
@@ -229,7 +229,7 @@ Copying Firefox user preferences into the file **user.js** after creating a new 
 
 The ready-to-use [Dockerfile-plus-preferences][this-dockerfile-plus-preferences] for creating such images is contained in the repository [accetto/ubuntu-vnc-xfce-firefox-plus][this-github].
 
-You have to put your preferences into the file **user.js** or **accetto-all.js** first. The difference between them is explained [here](#user-content-how-to-use-pre-configured-firefox-preferences).
+You have to put your preferences into the file **user.js** or **all-users.js** first. The difference between them is explained [here](#user-content-how-to-use-pre-configured-firefox-preferences).
 
 The both files are expected in the folder **./src/firefox/install** because the Dockerfile contains the following two lines:
 
