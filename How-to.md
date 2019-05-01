@@ -229,7 +229,7 @@ Copying Firefox user preferences into the file **user.js** after creating a new 
 
 The ready-to-use [Dockerfile-plus-preferences][this-dockerfile-plus-preferences] for creating such images is contained in the repository [accetto/ubuntu-vnc-xfce-firefox-plus][this-github].
 
-You have to put your preferences into the file **user.js** or **accetto-all.js** first. The difference between them is explained [here](#user-content-using-pre-configured-firefox-preferences).
+You have to put your preferences into the file **user.js** or **accetto-all.js** first. The difference between them is explained [here](#user-content-how-to-use-pre-configured-firefox-preferences).
 
 The both files are expected in the folder **./src/firefox/install** because the Dockerfile contains the following two lines:
 
