@@ -15,8 +15,6 @@
 - [How to override VNC user?](#how-to-override-vnc-user)
 - [How to override VNC blacklist parameters?](#how-to-override-vnc-blacklist-parameters)
 - [How to use pre-configured Firefox preferences?](#how-to-use-pre-configured-firefox-preferences)
-  - [user.js](#userjs)
-  - [all-accetto.js](#all-accettojs)
 - [How to use pre-configured Firefox profiles?](#how-to-use-pre-configured-firefox-profiles)
 - [How to build images with pre-configured Firefox preferences?](#how-to-build-images-with-pre-configured-firefox-preferences)
 - [How to build images with pre-configured Firefox profiles?](#how-to-build-images-with-pre-configured-firefox-profiles)
@@ -136,11 +134,9 @@ The original default values can be restored using the following command:
 
 ## How to use pre-configured Firefox preferences?
 
-Containers created from the image [accetto/ubuntu-vnc-xfce-firefox-plus][accetto-docker-ubuntu-vnc-xfce-firefox-plus] come with two configuration files you can put your preferred Firefox preferences into. These two files have slightly different functions and they are stored in different folders, but they are both editable by the non-root **VNC user** (**headless:headless** by default).
+Containers created from the image [accetto/ubuntu-vnc-xfce-firefox-plus][accetto-docker-ubuntu-vnc-xfce-firefox-plus] come with the configuration file **user.js** you can put your preferred Firefox preferences into. The file is editable by the non-root **VNC user** (**headless:headless** by default) and you can simply copy and paste your content into it.
 
-### user.js
-
-The first file is named **user.js** and it is stored in the folder **/home/headless/.mozilla/firefox/profile0.default/**. This folder is pre-created for the default Firefox profile, but it contains only the **user.js** file at first (therefore a proto-profile). The actual profile content will be created by the Firefox itself on its first start.
+The file `user.js` and it is stored in the folder `/home/headless/.mozilla/firefox/profile0.default/`. This folder is pre-created for the default Firefox profile (called **default**), but it contains only the **user.js** file at first (therefore a proto-profile). The actual profile content will be created by the Firefox itself on its first start.
 
 You can rename the proto-profile folder if you don't like the default name. However, then you have to adjust the **/home/headless/.mozilla/firefox/profiles.ini** file accordingly:
 
@@ -153,45 +149,29 @@ You can rename the proto-profile folder if you don't like the default name. Howe
 
 Preferences put into the **user.js** will be forced for each new Firefox session. However, the file has only profile scope. 
 
-If the profile containing the **user.js** file is deleted and a new profile is created, then there will be no **user.js** file recreated automatically. 
+If the profile containing the **user.js** file is deleted or a new profile is created, then there will be no **user.js** file recreated automatically. 
 
-If you change your mind or you just made a mistake, you can use the proto-profile backup copy **/home/headless/firefox.backup**. Just get the **user.js** file from there.
+If you change your mind or you just made a mistake, you can use the proto-profile backup copy **/home/headless/firefox.plus**. Just get the **user.js** file from there.
 
-The default **user.js** content looks like this:
+**Please note** that **Firefox 67** has changed default profile handling and therefore the pre-created folder `profile0.default`, which contains the file `user.js` with user preferences, will not be used automatically, until you explicitly choose the folder before the first Firefox start. The other option is to copy the user preferences afterwards using the provided script. You can find more information about it in the [issue #3][this-issue-3].
+
+The following desktop launchers have been added for your convenience:
+
+- **FF Profile Manager** starts the Firefox with the argument **-P** so you can choose Firefox profiles or create new ones conveniently. It is recommended to choose the pre-created profile folder `profile0.default` before the first Firefox start. Note that it shows up as the **default** profile in the Profile Manager's list and that the actual profile data will be created by the Firefox itself.
+- **Copy FF Preferences** starts the script for copying the file **user.js**, containing your own Firefox preferences, to one or more Firefox profiles interactively. You can use it if you haven't chosen the profile before the first Firefox start or you have created new ones later. 
+
+The current default **user.js** content looks like this:
 
 ```javascript
 // Issue: Firefox tab crashes "Gah. Your tab just crashed."
 // Mitigate the tab crashing problem by forcing the following preferences:
 user_pref("browser.tabs.remote.autostart", false);
-user_pref("browser.tabs.remote.autostart.2", false);
 
 // Add the preferences you want to force here.
 // The preferences will be forced for each session, but only in the profile containing this file.
-// There is also a backup copy of this file in '/home/headless/firefox.backup'.
+// There is also a backup copy of this file in '/home/headless/firefox.plus'.
 // The VNC user ('headless:headless' by default) gets permissions to modify or delete this file.
 ```
-
-### all-accetto.js
-
-The second file is named **all-accetto.js** and it is stored in the folder **/usr/lib/firefox/browser/defaults/preferences/all-accetto.js**. The preferences put into this file will be also forced for each new Firefox sessions, but in all profiles. If you delete a profile and you create a new one, these preferences will be always applied.
-
-The file **all-accetto.js** is effectively empty because its content looks like this:
-
-```javascript
-// Issue: Firefox tab crashes "Gah. Your tab just crashed."
-// Mitigate the tab crashing problem by forcing the following preferences:
-// user_pref("browser.tabs.remote.autostart", false);
-// user_pref("browser.tabs.remote.autostart.2", false);
-// Moved to 'user.js' so the users can control it.
-
-// Add the preferences you want to force administratively here.
-// The preferences will be forced for each session in all profiles.
-// The VNC user ('headless:headless' by default) gets permissions to modify this file.
-```
-
-The non-root **VNC user** cannot delete the file **all-accetto.js**, but can always delete or edit its content.
-
-[TOC](#table-of-content)
 
 ## How to use pre-configured Firefox profiles?
 
@@ -229,12 +209,10 @@ Copying Firefox user preferences into the file **user.js** after creating a new 
 
 The ready-to-use [Dockerfile-plus-preferences][this-dockerfile-plus-preferences] for creating such images is contained in the repository [accetto/ubuntu-vnc-xfce-firefox-plus][this-github].
 
-You have to put your preferences into the file **user.js** or **all-accetto.js** first. The difference between them is explained [here](#user-content-how-to-use-pre-configured-firefox-preferences).
+You have to put your preferences into the file `user.js` first. The file is expected in the folder `./src/firefox.plus` because the Dockerfile contains the following two lines:
 
-The both files are expected in the folder **./src/firefox/install** because the Dockerfile contains the following two lines:
-
-    COPY ./src/firefox/install/user.js /home/headless/.mozilla/firefox/profile0.default
-    COPY ./src/firefox/install/user.js /home/headless/.mozilla/firefox/user.js.txt
+    COPY [ "./src/firefox/user.js", "./.mozilla/firefox/profile0.default/" ]
+    COPY [ "./src/firefox/user.js", "./firefox.plus/profile0.default/user.js" ]
 
 Then you can build the image like this (do not overlook the period at the end of line):
 
@@ -257,6 +235,8 @@ For example, on Linux type the following into the terminal window:
 On Windows type something like the following into the command prompt window:
 
     "C:\Program Files\Mozilla Firefox\firefox.exe" -P
+
+Starting from the release **19.06** you can also use the desktop launcher **FF Profile Manager** starting the provided convenience script.
 
 The Firefox start-up dialog shows up and you can create a fresh new Firefox profile in a folder of your choice: 
 
@@ -333,6 +313,9 @@ docker exec -it foo /bin/bash
 
 [this-dockerfile-plus-preferences]: https://github.com/accetto/ubuntu-vnc-xfce-firefox-plus/blob/master/Dockerfile-plus-preferences
 [this-dockerfile-plus-profile]: https://github.com/accetto/ubuntu-vnc-xfce-firefox-plus/blob/master/Dockerfile-plus-profile
+
+[this-issues]: https://github.com/accetto/ubuntu-vnc-xfce-firefox-plus/issues
+[this-issue-3]: https://github.com/accetto/ubuntu-vnc-xfce-firefox-plus/issues/3
 
 [accetto-docker-ubuntu-vnc-xfce-firefox-default]: https://hub.docker.com/r/accetto/ubuntu-vnc-xfce-firefox-default/
 [accetto-docker-ubuntu-vnc-xfce-firefox-plus]: https://hub.docker.com/r/accetto/ubuntu-vnc-xfce-firefox-plus/
