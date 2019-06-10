@@ -136,7 +136,7 @@ The original default values can be restored using the following command:
 
 Containers created from the image [accetto/ubuntu-vnc-xfce-firefox-plus][accetto-docker-ubuntu-vnc-xfce-firefox-plus] come with the configuration file **user.js** you can put your preferred Firefox preferences into. The file is editable by the non-root **VNC user** (**headless:headless** by default) and you can simply copy and paste your content into it.
 
-The file `user.js` and it is stored in the folder `/home/headless/.mozilla/firefox/profile0.default/`. This folder is pre-created for the default Firefox profile (called **default**), but it contains only the **user.js** file at first (therefore a proto-profile). The actual profile content will be created by the Firefox itself on its first start.
+The file `user.js` is stored in the folder `/home/headless/.mozilla/firefox/profile0.default/`. This folder is pre-created for the default Firefox profile (called **default**), but it contains only the **user.js** file at first (therefore a proto-profile). The actual profile content will be created by the Firefox itself on its first start.
 
 You can rename the proto-profile folder if you don't like the default name. However, then you have to adjust the **/home/headless/.mozilla/firefox/profiles.ini** file accordingly:
 
@@ -211,8 +211,8 @@ The ready-to-use [Dockerfile-plus-preferences][this-dockerfile-plus-preferences]
 
 You have to put your preferences into the file `user.js` first. The file is expected in the folder `./src/firefox.plus` because the Dockerfile contains the following two lines:
 
-    COPY [ "./src/firefox/user.js", "./.mozilla/firefox/profile0.default/" ]
-    COPY [ "./src/firefox/user.js", "./firefox.plus/profile0.default/user.js" ]
+    COPY [ "./src/firefox.plus/user.js", "./.mozilla/firefox/profile0.default/" ]
+    COPY [ "./src/firefox.plus/user.js", "./firefox.plus/user.js" ]
 
 Then you can build the image like this (do not overlook the period at the end of line):
 
